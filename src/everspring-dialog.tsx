@@ -337,6 +337,23 @@ const dialogQuestAccepted = (
     </UiEntity>
   )
 
+const dialogEndDemo = (
+  <UiEntity uiTransform={{ width: '60%', height: '200px', positionType: 'absolute', position: { top: '30%', left: '20%' }, flexDirection: 'column',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: 12
+    }} uiBackground={{ color: Color4.create(0, 0, 0, 0.8) }} >
+    <UiEntity uiText={{ value: "THANK YOU FOR PLAYING! I couldn't finish this project but I am really excited about what you think!", fontSize: 20, color: Color4.White(), textAlign: 'middle-center' }} uiTransform={{ margin: { bottom: 20 } }} />
+    <UiEntity uiText={{ value: "I would appreciate any feedback! Discord: beytoa, X: bma_fun", fontSize: 20, color: Color4.White(), textAlign: 'middle-center' }} uiTransform={{ margin: { bottom: 20 } }} />
+
+    <UiEntity uiTransform={{ flexDirection: 'row', justifyContent: 'space-around', width: '100%', height: 50 }} >
+      
+      <UiEntity uiTransform={{ width: '20%', height: '100%' }} uiBackground={{ color: Color4.create(0.2, 0.6, 0.2, 1) }} uiText={{ value: 'OK', fontSize: 18, color: Color4.White() }}
+        onMouseDown={() => { setDialog(10) }} />
+    </UiEntity>
+  </UiEntity>
+)
+
 function dialogWinterQuest() {
 return (
     <UiEntity
@@ -412,9 +429,11 @@ function dialogs(select: number) {
         case 8:
             return dialogQuestAccepted
         case 9:
-            return dialogWinterQuest()
+          return dialogEndDemo
         case 10:
-            return HeightUI()
+          return dialogWinterQuest()
+        case 11:
+          return HeightUI()
     }
 
     return getDialog2()

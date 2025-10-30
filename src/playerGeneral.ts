@@ -87,6 +87,7 @@ export class Player {
   }
 }
 
+let lastHit = 0
 export function spawnPlayerMage() {
   // New player
   const newPlayer = new Player(
@@ -134,7 +135,7 @@ export function spawnPlayerMage() {
     }
 
     if (inputSystem.isTriggered(InputAction.IA_POINTER, PointerEventType.PET_DOWN)) {
-        fireProjectile(newPlayer)
+      fireProjectile(newPlayer)
     }
   })
   // Create an invisible area that hides avatars

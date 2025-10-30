@@ -590,6 +590,7 @@ function spawnExplosionEffect(pos: Vector3) {
 /// MOB SYSTEM
 
 export let pumpkinSystem: any
+let lastHit = 0
 
 export function launchMobs(mapFileName: string) {
   const mobSystem = new MobSystem()
@@ -603,18 +604,23 @@ export function launchMobs(mapFileName: string) {
 
     pumpkinSystem = () => {
       if (inputSystem.isTriggered(InputAction.IA_POINTER, PointerEventType.PET_DOWN)) {
-        // Custom animation
-        triggerSceneEmote( { src: "assets/AvatarShape_A_emote.glb", loop: false})
         
-        const playerPos = Transform.getMutable(engine.PlayerEntity).position
-        for (const mob of mobSystem.mobs) {
-          const mobPos = Transform.get(mob.entity).position
-          const distLegs = Vector3.length(Vector3.subtract(mobPos, Vector3.create(playerPos.x, playerPos.y - 1, playerPos.z)))
-          const distTorso = Vector3.length(Vector3.subtract(mobPos, Vector3.create(playerPos.x, playerPos.y - 2, playerPos.z)))
-          if (distLegs < 2.5) {
-            mob.takeDamage(20)
-          } else if (distTorso < 2.5) {
-            mob.takeDamage(20)
+        if (Date.now() - lastHit > 800) {
+          lastHit = Date.now()
+            
+          // Custom animation
+          triggerSceneEmote( { src: "assets/AvatarShape_A_emote.glb", loop: false})
+          
+          const playerPos = Transform.getMutable(engine.PlayerEntity).position
+          for (const mob of mobSystem.mobs) {
+            const mobPos = Transform.get(mob.entity).position
+            const distLegs = Vector3.length(Vector3.subtract(mobPos, Vector3.create(playerPos.x, playerPos.y - 1, playerPos.z)))
+            const distTorso = Vector3.length(Vector3.subtract(mobPos, Vector3.create(playerPos.x, playerPos.y - 2, playerPos.z)))
+            if (distLegs < 2.5) {
+              mob.takeDamage(20)
+            } else if (distTorso < 2.5) {
+              mob.takeDamage(20)
+            }
           }
         }
       }

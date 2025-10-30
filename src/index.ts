@@ -30,7 +30,7 @@ export function main() {
   loadMap('assets/Everspring.glb')
 
   //Position player
-  movePlayerTo({ newRelativePosition: { x: 208, y: 9, z: 214 }, cameraTarget: { x: 30, y: 150, z: 53 } })
+  movePlayerTo({ newRelativePosition: { x: 208, y: 20, z: 214 }, cameraTarget: { x: 30, y: 150, z: 53 } })
 
   // Welcome screen
   // Greet player, have a brief story
@@ -157,7 +157,7 @@ export function loadMap(mapFileName: string) {
 
 
 
-    movePlayerTo({ newRelativePosition: { x: 126, y: 10, z: 180 }, cameraTarget: { x: 143, y: 20, z: 166 } })
+    movePlayerTo({ newRelativePosition: { x: 126, y: 20, z: 180 }, cameraTarget: { x: 143, y: 40, z: 166 } })
   }
 }
 
